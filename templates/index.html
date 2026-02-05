@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.name }} - Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>{{ data.name }}</h1>
+            <p class="title">{{ data.title }}</p>
+            <p class="location">📍 {{ data.location }}</p>
+            <p class="bio">{{ data.bio }}</p>
+        </header>
+
+        <!-- Tech Stacks -->
+        <section class="section">
+            <h2>💻 Tech Stack</h2>
+            <div class="tech-grid">
+                {% for category, techs in data.tech_stacks.items() %}
+                <div class="tech-category">
+                    <h3>{{ category }}</h3>
+                    <ul>
+                        {% for tech in techs %}
+                        <li>{{ tech }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section">
+            <h2>🎯 Skills</h2>
+            <div class="skills-grid">
+                {% for level, skills in data.skills.items() %}
+                <div class="skill-level">
+                    <h3>{{ level }}</h3>
+                    <div class="skill-tags">
+                        {% for skill in skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section">
+            <h2>💼 Experience</h2>
+            {% for job in data.experience %}
+            <div class="experience-item">
+                <h3>{{ job.role }} @ {{ job.company }}</h3>
+                <p class="duration">{{ job.duration }}</p>
+                <p>{{ job.description }}</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Projects -->
+        <section class="section">
+            <h2>🚀 Projects</h2>
+            {% for project in data.projects %}
+            <div class="project-item">
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.description }}</p>
+                <div class="project-tech">
+                    {% for tech in project.tech %}
+                    <span class="tech-badge">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Reach out on LinkedIn | GitHub | Email</p>
+        </footer>
+    </div>
+</body>
+</html>
